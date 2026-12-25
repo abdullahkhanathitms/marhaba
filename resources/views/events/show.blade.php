@@ -18,9 +18,9 @@
         </div>
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('quotations.create', ['event_id' => $event->id]) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-plus me-1"></i>Create Quotation</a>
-        <a href="{{ route('invoices.create', ['event_id' => $event->id]) }}" class="btn btn-sm btn-success"><i class="bi bi-receipt me-1"></i>Create Invoice</a>
-        <a href="{{ route('events.edit', $event) }}" class="btn btn-sm btn-light border"><i class="bi bi-pencil me-1"></i>Edit</a>
+        <a href="{{ route('quotations.create', ['event_id' => $event->id]) }}" class="btn btn-sm btn-soft-primary"><i class="bi bi-file-earmark-plus-fill"></i>Create Quotation</a>
+        <a href="{{ route('invoices.create', ['event_id' => $event->id]) }}" class="btn btn-sm btn-primary"><i class="bi bi-receipt-cutoff"></i>Create Invoice</a>
+        <a href="{{ route('events.edit', $event) }}" class="btn btn-sm btn-soft-warning"><i class="bi bi-pencil-fill"></i>Edit</a>
     </div>
 </div>
 

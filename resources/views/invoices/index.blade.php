@@ -9,21 +9,21 @@
     $isAdmin = auth()->user()->isAdmin();
 @endphp
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">Catering Invoices</h5>
-        <div class="text-muted small">Digital 25-row billing matching Marhaba Foods &amp; Catering invoice format.</div>
+        <h5>Catering Invoices</h5>
+        <div class="subtitle">Digital 25-row billing matching Marhaba Foods &amp; Catering invoice format.</div>
     </div>
-    <div class="d-flex gap-2">
-        <a href="{{ route('quotations.create') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-plus me-1"></i>New Quotation</a>
-        <a href="{{ route('invoices.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Create Invoice</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('quotations.create') }}" class="btn btn-soft-primary btn-sm"><i class="bi bi-file-earmark-plus-fill"></i>New Quotation</a>
+        <a href="{{ route('invoices.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle-fill"></i>Create Invoice</a>
     </div>
 </div>
 
 <div class="row g-3 mb-3">
-    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Billed</div><div class="stat-value">{{ $fmtMoney($totals['billed']) }}</div></div></div></div>
-    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Collected</div><div class="stat-value text-success">{{ $fmtMoney($totals['paid']) }}</div></div></div></div>
-    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Outstanding</div><div class="stat-value text-danger">{{ $fmtMoney($totals['outstanding']) }}</div></div></div></div>
+    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Billed</div><div class="stat-value">{{ $fmtMoney($totals['billed']) }}</div></div><div class="stat-icon stat-icon-teal"><i class="bi bi-receipt-cutoff"></i></div></div></div>
+    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Collected</div><div class="stat-value text-success">{{ $fmtMoney($totals['paid']) }}</div></div><div class="stat-icon stat-icon-emerald"><i class="bi bi-check2-circle"></i></div></div></div>
+    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Outstanding</div><div class="stat-value text-danger">{{ $fmtMoney($totals['outstanding']) }}</div></div><div class="stat-icon stat-icon-rose"><i class="bi bi-exclamation-circle"></i></div></div></div>
 </div>
 
 <div class="card mb-3">
@@ -92,16 +92,18 @@
                         <td class="text-end money {{ $inv->balance_due > 0 ? 'text-danger fw-semibold' : 'text-muted' }}">{{ $fmtMoney($inv->balance_due) }}</td>
                         <td><span class="badge {{ $inv->payment_status_badge_class }}">{{ $inv->payment_status_label }}</span></td>
                         <td class="text-end text-nowrap">
-                            @if($inv->balance_due > 0)
-                                <a href="{{ route('payments.create', ['invoice_id' => $inv->id]) }}" class="btn btn-sm btn-outline-success py-0 px-2" title="Record Payment"><i class="bi bi-cash"></i></a>
-                            @endif
-                            <a href="{{ route('invoices.show', $inv) }}" class="btn btn-sm btn-light border py-0 px-2" title="View"><i class="bi bi-eye"></i></a>
-                            <a href="{{ route('invoices.print', $inv) }}" target="_blank" class="btn btn-sm btn-light border py-0 px-2" title="Print"><i class="bi bi-printer"></i></a>
-                            <a href="{{ route('invoices.pdf', $inv) }}" class="btn btn-sm btn-light border text-danger py-0 px-2" title="PDF"><i class="bi bi-file-pdf"></i></a>
-                            @if($isAdmin)
-                                <a href="{{ route('invoices.edit', $inv) }}" class="btn btn-sm btn-light border py-0 px-2" title="Edit"><i class="bi bi-pencil"></i></a>
-                                <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('invoices.destroy', $inv) }}" data-delete-message="Delete invoice '{{ $inv->invoice_number }}'?" title="Delete"><i class="bi bi-trash3"></i></button>
-                            @endif
+                            <div class="action-group">
+                                @if($inv->balance_due > 0)
+                                    <a href="{{ route('payments.create', ['invoice_id' => $inv->id]) }}" class="btn-icon btn-icon-pay" title="Record Payment"><i class="bi bi-cash-coin"></i></a>
+                                @endif
+                                <a href="{{ route('invoices.show', $inv) }}" class="btn-icon btn-icon-view" title="View"><i class="bi bi-eye-fill"></i></a>
+                                <a href="{{ route('invoices.print', $inv) }}" target="_blank" class="btn-icon btn-icon-print" title="Print"><i class="bi bi-printer-fill"></i></a>
+                                <a href="{{ route('invoices.pdf', $inv) }}" class="btn-icon btn-icon-pdf" title="PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                @if($isAdmin)
+                                    <a href="{{ route('invoices.edit', $inv) }}" class="btn-icon btn-icon-edit" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+                                    <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('invoices.destroy', $inv) }}" data-delete-message="Delete invoice '{{ $inv->invoice_number }}'?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

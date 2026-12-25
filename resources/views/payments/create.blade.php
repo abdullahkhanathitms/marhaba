@@ -58,7 +58,7 @@
                                 <label class="form-label">Amount ({{ \App\Models\Setting::getValue('currency_symbol', 'Rs.') }}) <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <input type="number" step="0.01" min="0.01" name="amount" id="paymentAmountInput" value="{{ old('amount') }}" class="form-control tabular-nums" required>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm" id="fillFullBtn">Full Due</button>
+                                    <button type="button" class="btn btn-soft-primary btn-sm px-3" id="fillFullBtn"><i class="bi bi-check2-all"></i>Full Due</button>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -90,8 +90,8 @@
                 </div>
                 @if($invoices->isNotEmpty())
                     <div class="card-footer bg-white d-flex justify-content-end gap-2">
-                        <a href="{{ route('payments.index') }}" class="btn btn-light border">Cancel</a>
-                        <button type="submit" class="btn btn-success"><i class="bi bi-check-lg me-1"></i>Record Payment</button>
+                        <a href="{{ route('payments.index') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-accent px-4"><i class="bi bi-check-circle-fill"></i>Record Payment</button>
                     </div>
                 @endif
             </form>

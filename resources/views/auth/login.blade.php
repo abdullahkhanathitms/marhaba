@@ -4,36 +4,40 @@
 
 @section('content')
 <div class="login-card">
-    <div class="p-4 text-center" style="background: #0f172a; color: #fff;">
-        <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary fw-bold mb-2" style="width:48px;height:48px;font-size:1.35rem;">M</div>
-        <h5 class="fw-bold mb-0">Marhaba Foods &amp; Catering</h5>
-        <div class="small" style="color: #94a3b8;">Catering &amp; Billing Management System</div>
+    <div class="login-header">
+        <div class="login-logo">M</div>
+        <h5 class="fw-bold mb-1">Marhaba Foods &amp; Catering</h5>
+        <div class="small" style="color: #9cc4be;">Catering &amp; Billing Management System</div>
     </div>
 
     <div class="p-4">
         <h6 class="fw-bold mb-1">Welcome back</h6>
-        <p class="text-muted small mb-4">Sign in with your account to manage bookings, invoices, and payments.</p>
+        <p class="text-muted small mb-4">Sign in to manage bookings, quotations, invoices, and payments.</p>
 
         @if(session('success'))
-            <div class="alert alert-success small py-2">{{ session('success') }}</div>
+            <div class="alert alert-success small py-2 rounded-3"><i class="bi bi-check-circle-fill me-1"></i>{{ session('success') }}</div>
         @endif
 
         @if($errors->any())
-            <div class="alert alert-danger small py-2">
-                {{ $errors->first() }}
-            </div>
+            <div class="alert alert-danger small py-2 rounded-3"><i class="bi bi-exclamation-circle-fill me-1"></i>{{ $errors->first() }}</div>
         @endif
 
         <form method="POST" action="{{ route('login.attempt') }}">
             @csrf
             <div class="mb-3">
                 <label for="email" class="form-label small fw-semibold">Email Address</label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="admin@catering.com" required autofocus>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="admin@catering.com" required autofocus>
+                </div>
             </div>
 
             <div class="mb-3">
                 <label for="password" class="form-label small fw-semibold">Password</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-shield-lock-fill"></i></span>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
             </div>
 
             <div class="form-check mb-4">
@@ -41,14 +45,14 @@
                 <label class="form-check-label small text-muted" for="remember">Keep me signed in</label>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+            <button type="submit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-box-arrow-in-right fs-6"></i><span>Sign In to Dashboard</span>
             </button>
         </form>
     </div>
 
-    <div class="px-4 py-3 text-center bg-light border-top small text-muted">
-        {{ \App\Models\Setting::getValue('business_address', 'Marhaba Foods Unit # 05, Latifabad, Hyderabad') }}
+    <div class="px-4 py-3 text-center border-top small text-muted" style="background: #f6f9f8;">
+        <i class="bi bi-geo-alt-fill text-warning me-1"></i>{{ \App\Models\Setting::getValue('business_address', 'Marhaba Foods Unit # 05, Latifabad, Hyderabad') }}
     </div>
 </div>
 @endsection

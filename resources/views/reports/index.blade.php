@@ -6,12 +6,12 @@
 @section('content')
 @php $fmtMoney = fn ($v) => \App\Models\Setting::formatMoney($v); @endphp
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+<div class="page-header no-print">
     <div>
-        <h5 class="fw-bold mb-0">Reports &amp; Analytics</h5>
-        <div class="text-muted small">Real-time database reports with date filters and print support.</div>
+        <h5>Reports &amp; Analytics</h5>
+        <div class="subtitle">Real-time database reports with date filters and print support.</div>
     </div>
-    <button type="button" onclick="window.print()" class="btn btn-sm btn-primary"><i class="bi bi-printer me-1"></i>Print Report</button>
+    <button type="button" onclick="window.print()" class="btn btn-sm btn-primary"><i class="bi bi-printer-fill"></i>Print Report</button>
 </div>
 
 <div class="card mb-3 no-print">

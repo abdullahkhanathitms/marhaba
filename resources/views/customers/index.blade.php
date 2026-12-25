@@ -6,13 +6,13 @@
 @section('content')
 @php $fmtMoney = fn ($v) => \App\Models\Setting::formatMoney($v); @endphp
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">Customers &amp; Khata</h5>
-        <div class="text-muted small">Manage party clients and regular catering partners with bill-to-bill ledgers.</div>
+        <h5>Customers &amp; Khata</h5>
+        <div class="subtitle">Manage party clients and regular catering partners with bill-to-bill ledgers.</div>
     </div>
     <a href="{{ route('customers.create') }}" class="btn btn-primary btn-sm">
-        <i class="bi bi-person-plus me-1"></i>Add Customer
+        <i class="bi bi-person-plus-fill"></i>Add Customer
     </a>
 </div>
 
@@ -77,10 +77,12 @@
                         <td class="text-end money text-success">{{ $fmtMoney($customer->total_paid_sum ?? 0) }}</td>
                         <td class="text-end money {{ ($customer->outstanding_sum ?? 0) > 0 ? 'text-danger fw-semibold' : 'text-muted' }}">{{ $fmtMoney($customer->outstanding_sum ?? 0) }}</td>
                         <td class="text-end text-nowrap">
-                            <a href="{{ route('customers.khata', $customer) }}" class="btn btn-sm btn-outline-primary py-0 px-2" title="Bill-to-Bill Khata">Khata</a>
-                            <a href="{{ route('customers.show', $customer) }}" class="btn btn-sm btn-light border py-0 px-2" title="View"><i class="bi bi-eye"></i></a>
-                            <a href="{{ route('customers.edit', $customer) }}" class="btn btn-sm btn-light border py-0 px-2" title="Edit"><i class="bi bi-pencil"></i></a>
-                            <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('customers.destroy', $customer) }}" data-delete-message="Delete customer '{{ $customer->name }}'?" title="Delete"><i class="bi bi-trash3"></i></button>
+                            <div class="action-group">
+                                <a href="{{ route('customers.khata', $customer) }}" class="btn btn-soft-primary btn-pill-sm" title="Bill-to-Bill Khata"><i class="bi bi-journal-bookmark-fill"></i>Khata</a>
+                                <a href="{{ route('customers.show', $customer) }}" class="btn-icon btn-icon-view" title="View"><i class="bi bi-eye-fill"></i></a>
+                                <a href="{{ route('customers.edit', $customer) }}" class="btn-icon btn-icon-edit" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+                                <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('customers.destroy', $customer) }}" data-delete-message="Delete customer '{{ $customer->name }}'?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                            </div>
                         </td>
                     </tr>
                 @empty

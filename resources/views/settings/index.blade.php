@@ -49,7 +49,7 @@
                     </div>
                 </div>
                 <div class="card-footer bg-white d-flex justify-content-end">
-                    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save Settings</button>
+                    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-circle-fill"></i>Save Settings</button>
                 </div>
             </form>
         </div>

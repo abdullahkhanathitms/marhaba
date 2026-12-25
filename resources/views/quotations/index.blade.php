@@ -9,12 +9,12 @@
     $isAdmin = auth()->user()->isAdmin();
 @endphp
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">Catering Quotations</h5>
-        <div class="text-muted small">Prepare estimates for new parties and convert finalized quotations directly into invoices.</div>
+        <h5>Catering Quotations</h5>
+        <div class="subtitle">Prepare estimates for new parties and convert finalized quotations directly into invoices.</div>
     </div>
-    <a href="{{ route('quotations.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-file-earmark-plus me-1"></i>New Quotation</a>
+    <a href="{{ route('quotations.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-file-earmark-plus-fill"></i>New Quotation</a>
 </div>
 
 <div class="card mb-3">
@@ -79,13 +79,15 @@
                             @endif
                         </td>
                         <td class="text-end text-nowrap">
-                            <a href="{{ route('quotations.show', $quote) }}" class="btn btn-sm btn-light border py-0 px-2" title="View"><i class="bi bi-eye"></i></a>
-                            <a href="{{ route('quotations.print', $quote) }}" target="_blank" class="btn btn-sm btn-light border py-0 px-2" title="Print"><i class="bi bi-printer"></i></a>
-                            <a href="{{ route('quotations.pdf', $quote) }}" class="btn btn-sm btn-light border text-danger py-0 px-2" title="PDF"><i class="bi bi-file-pdf"></i></a>
-                            @if($isAdmin && $quote->status !== 'converted')
-                                <a href="{{ route('quotations.edit', $quote) }}" class="btn btn-sm btn-light border py-0 px-2" title="Edit"><i class="bi bi-pencil"></i></a>
-                                <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('quotations.destroy', $quote) }}" data-delete-message="Delete quotation '{{ $quote->quotation_number }}'?" title="Delete"><i class="bi bi-trash3"></i></button>
-                            @endif
+                            <div class="action-group">
+                                <a href="{{ route('quotations.show', $quote) }}" class="btn-icon btn-icon-view" title="View"><i class="bi bi-eye-fill"></i></a>
+                                <a href="{{ route('quotations.print', $quote) }}" target="_blank" class="btn-icon btn-icon-print" title="Print"><i class="bi bi-printer-fill"></i></a>
+                                <a href="{{ route('quotations.pdf', $quote) }}" class="btn-icon btn-icon-pdf" title="PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                @if($isAdmin && $quote->status !== 'converted')
+                                    <a href="{{ route('quotations.edit', $quote) }}" class="btn-icon btn-icon-edit" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+                                    <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('quotations.destroy', $quote) }}" data-delete-message="Delete quotation '{{ $quote->quotation_number }}'?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

@@ -9,18 +9,18 @@
     $isAdmin = auth()->user()->isAdmin();
 @endphp
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">Payments &amp; Receipts</h5>
-        <div class="text-muted small">Track advance, partial, and final settlements linked to customer invoices.</div>
+        <h5>Payments &amp; Receipts</h5>
+        <div class="subtitle">Track advance, partial, and final settlements linked to customer invoices.</div>
     </div>
-    <a href="{{ route('payments.create') }}" class="btn btn-success btn-sm"><i class="bi bi-cash-coin me-1"></i>Record Payment</a>
+    <a href="{{ route('payments.create') }}" class="btn btn-accent btn-sm"><i class="bi bi-cash-coin"></i>Record Payment</a>
 </div>
 
 <div class="row g-3 mb-3">
-    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Received</div><div class="stat-value text-success">{{ $fmtMoney($summary['total_received']) }}</div></div></div></div>
-    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Advance Payments</div><div class="stat-value text-primary">{{ $fmtMoney($summary['advance_total']) }}</div></div></div></div>
-    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Outstanding</div><div class="stat-value text-danger">{{ $fmtMoney($summary['outstanding_total']) }}</div></div></div></div>
+    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Received</div><div class="stat-value text-success">{{ $fmtMoney($summary['total_received']) }}</div></div><div class="stat-icon stat-icon-emerald"><i class="bi bi-cash-stack"></i></div></div></div>
+    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Advance Payments</div><div class="stat-value text-primary">{{ $fmtMoney($summary['advance_total']) }}</div></div><div class="stat-icon stat-icon-amber"><i class="bi bi-wallet2"></i></div></div></div>
+    <div class="col-md-4"><div class="card stat-card"><div><div class="stat-label">Total Outstanding</div><div class="stat-value text-danger">{{ $fmtMoney($summary['outstanding_total']) }}</div></div><div class="stat-icon stat-icon-rose"><i class="bi bi-hourglass-split"></i></div></div></div>
 </div>
 
 <div class="card mb-3">
@@ -89,11 +89,13 @@
                         <td class="small text-muted">{{ $pmt->reference_no ?: '—' }}</td>
                         <td class="text-end money text-success fw-semibold">{{ $fmtMoney($pmt->amount) }}</td>
                         <td class="text-end text-nowrap">
-                            <a href="{{ route('payments.receipt', $pmt) }}" class="btn btn-sm btn-light border py-0 px-2" title="Receipt"><i class="bi bi-receipt"></i></a>
-                            <a href="{{ route('payments.receipt.pdf', $pmt) }}" class="btn btn-sm btn-light border text-danger py-0 px-2" title="PDF"><i class="bi bi-file-pdf"></i></a>
-                            @if($isAdmin)
-                                <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('payments.destroy', $pmt) }}" data-delete-message="Delete payment '{{ $pmt->receipt_number }}' and recalculate balance?" title="Delete"><i class="bi bi-trash3"></i></button>
-                            @endif
+                            <div class="action-group">
+                                <a href="{{ route('payments.receipt', $pmt) }}" class="btn-icon btn-icon-view" title="Receipt"><i class="bi bi-receipt-cutoff"></i></a>
+                                <a href="{{ route('payments.receipt.pdf', $pmt) }}" class="btn-icon btn-icon-pdf" title="PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                @if($isAdmin)
+                                    <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('payments.destroy', $pmt) }}" data-delete-message="Delete payment '{{ $pmt->receipt_number }}' and recalculate balance?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

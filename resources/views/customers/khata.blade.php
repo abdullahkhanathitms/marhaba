@@ -11,10 +11,10 @@
         <h5 class="fw-bold mb-0">{{ $customer->name }} — Bill-to-Bill Khata</h5>
         <div class="text-muted small">{{ $customer->phone }} &middot; {{ $customer->address }}</div>
     </div>
-    <div class="d-flex gap-2">
-        <a href="{{ route('customers.show', $customer) }}" class="btn btn-sm btn-light border">Back</a>
-        <a href="{{ route('customers.khata.pdf', $customer) }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-pdf me-1"></i>Download PDF</a>
-        <button type="button" onclick="window.print()" class="btn btn-sm btn-primary"><i class="bi bi-printer me-1"></i>Print Khata</button>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('customers.show', $customer) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i>Back</a>
+        <a href="{{ route('customers.khata.pdf', $customer) }}" class="btn btn-sm btn-soft-danger"><i class="bi bi-file-earmark-pdf-fill"></i>Download PDF</a>
+        <button type="button" onclick="window.print()" class="btn btn-sm btn-primary"><i class="bi bi-printer-fill"></i>Print Khata</button>
     </div>
 </div>
 

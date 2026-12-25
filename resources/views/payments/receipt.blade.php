@@ -6,12 +6,12 @@
 @section('content')
 @php $fmtMoney = fn ($v) => \App\Models\Setting::formatMoney($v); @endphp
 
-<div class="d-flex justify-content-between align-items-center mb-3 no-print">
-    <a href="{{ route('payments.index') }}" class="btn btn-sm btn-light border"><i class="bi bi-arrow-left me-1"></i>Back to Payments</a>
-    <div class="d-flex gap-2">
-        <a href="{{ route('invoices.show', $payment->invoice) }}" class="btn btn-sm btn-outline-primary">View Invoice</a>
-        <a href="{{ route('payments.receipt.pdf', $payment) }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-pdf me-1"></i>Download PDF</a>
-        <button type="button" onclick="window.print()" class="btn btn-sm btn-primary"><i class="bi bi-printer me-1"></i>Print Receipt</button>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+    <a href="{{ route('payments.index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i>Back to Payments</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('invoices.show', $payment->invoice) }}" class="btn btn-sm btn-soft-primary"><i class="bi bi-receipt-cutoff"></i>View Invoice</a>
+        <a href="{{ route('payments.receipt.pdf', $payment) }}" class="btn btn-sm btn-soft-danger"><i class="bi bi-file-earmark-pdf-fill"></i>Download PDF</a>
+        <button type="button" onclick="window.print()" class="btn btn-sm btn-primary"><i class="bi bi-printer-fill"></i>Print Receipt</button>
     </div>
 </div>
 

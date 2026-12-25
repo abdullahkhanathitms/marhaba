@@ -8,7 +8,7 @@
         body {
             margin: 0;
             padding: 18px;
-            background: #e2e8f0;
+            background: #e9efee;
             font-family: Arial, Helvetica, sans-serif;
             color: #0f172a;
         }
@@ -21,28 +21,33 @@
             align-items: center;
         }
         .print-btn {
-            border: 1px solid #cbd5e1;
+            border: 1px solid #cbd5d3;
             background: #fff;
-            color: #0f172a;
-            padding: 7px 14px;
-            border-radius: 6px;
+            color: #0e1f1d;
+            padding: 8px 16px;
+            border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
+            transition: all 0.16s ease;
         }
+        .print-btn:hover { background: #f0f5f4; }
         .print-btn-primary {
-            background: #2563eb;
+            background: #0f766e;
             color: #fff;
-            border-color: #2563eb;
+            border-color: #0f766e;
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
         }
+        .print-btn-primary:hover { background: #115e59; }
         .a4-sheet {
             max-width: 210mm;
             min-height: 280mm;
             margin: 0 auto;
             background: #fff;
             padding: 10mm 11mm;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(11, 34, 32, 0.12);
         }
         @page { size: A4 portrait; margin: 8mm; }
         @media print {
@@ -52,6 +57,7 @@
                 max-width: 100%;
                 min-height: auto;
                 padding: 0;
+                border-radius: 0;
                 box-shadow: none;
                 margin: 0;
             }

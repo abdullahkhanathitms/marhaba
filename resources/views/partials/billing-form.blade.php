@@ -128,8 +128,8 @@
             <i class="bi bi-table text-primary me-2"></i>Menu Items Table
             <span class="text-muted small fw-normal ms-1">(Formula: Amount = Unit Price × Qty, or × numeric Weight when Qty is empty, + Addition)</span>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-secondary" id="toggleAllRowsBtn">
-            <i class="bi bi-arrows-expand me-1"></i>Show All 25 Rows
+        <button type="button" class="btn btn-sm btn-soft-primary" id="toggleAllRowsBtn">
+            <i class="bi bi-arrows-expand"></i>Show All 25 Rows
         </button>
     </div>
     <div class="table-responsive">
@@ -185,7 +185,7 @@
                             <input type="number" step="0.01" min="0" name="items[{{ $i }}][addition_amount]" value="{{ isset($row['addition_amount']) && $row['addition_amount'] !== '' ? $row['addition_amount'] : '' }}" class="form-control form-control-sm text-end item-addition tabular-nums" placeholder="0.00">
                         </td>
                         <td class="text-center">
-                            <button type="button" class="btn btn-sm btn-link text-danger p-0 clear-row-btn" title="Clear row">
+                            <button type="button" class="btn-icon btn-icon-delete clear-row-btn" style="width:27px;height:27px;font-size:0.78rem;" title="Clear row">
                                 <i class="bi bi-x-lg"></i>
                             </button>
                         </td>
@@ -407,8 +407,8 @@
         showingAll = !showingAll;
         document.querySelectorAll('.extra-row').forEach(tr => tr.classList.toggle('d-none', !showingAll));
         toggleBtn.innerHTML = showingAll
-            ? '<i class="bi bi-arrows-collapse me-1"></i>Hide Empty Rows (11-25)'
-            : '<i class="bi bi-arrows-expand me-1"></i>Show All 25 Rows';
+            ? '<i class="bi bi-arrows-collapse"></i>Hide Empty Rows (11-25)'
+            : '<i class="bi bi-arrows-expand"></i>Show All 25 Rows';
     });
 
     updateDay();

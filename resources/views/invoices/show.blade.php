@@ -18,13 +18,13 @@
     </div>
     <div class="d-flex flex-wrap gap-2">
         @if($invoice->balance_due > 0)
-            <a href="{{ route('payments.create', ['invoice_id' => $invoice->id]) }}" class="btn btn-sm btn-success"><i class="bi bi-cash-coin me-1"></i>Record Payment</a>
+            <a href="{{ route('payments.create', ['invoice_id' => $invoice->id]) }}" class="btn btn-sm btn-accent"><i class="bi bi-cash-coin"></i>Record Payment</a>
         @endif
-        <a href="{{ route('invoices.print', $invoice) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer me-1"></i>Print Invoice</a>
-        <a href="{{ route('invoices.pdf', $invoice) }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-pdf me-1"></i>Download PDF</a>
+        <a href="{{ route('invoices.print', $invoice) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer-fill"></i>Print Invoice</a>
+        <a href="{{ route('invoices.pdf', $invoice) }}" class="btn btn-sm btn-soft-danger"><i class="bi bi-file-earmark-pdf-fill"></i>Download PDF</a>
         @if(auth()->user()->isAdmin())
-            <a href="{{ route('invoices.edit', $invoice) }}" class="btn btn-sm btn-light border"><i class="bi bi-pencil me-1"></i>Edit</a>
-            <button type="button" class="btn btn-sm btn-light border text-danger" data-delete-url="{{ route('invoices.destroy', $invoice) }}" data-delete-message="Delete invoice '{{ $invoice->invoice_number }}'?"><i class="bi bi-trash3"></i></button>
+            <a href="{{ route('invoices.edit', $invoice) }}" class="btn btn-sm btn-soft-warning"><i class="bi bi-pencil-fill"></i>Edit</a>
+            <button type="button" class="btn-icon btn-icon-delete" style="width:36px;height:36px;" data-delete-url="{{ route('invoices.destroy', $invoice) }}" data-delete-message="Delete invoice '{{ $invoice->invoice_number }}'?" title="Delete Invoice"><i class="bi bi-trash3-fill"></i></button>
         @endif
     </div>
 </div>
@@ -67,10 +67,12 @@
                         <td class="small">{{ $pmt->receiver?->name ?? '—' }}</td>
                         <td class="text-end money text-success fw-semibold">{{ $fmtMoney($pmt->amount) }}</td>
                         <td class="text-end text-nowrap">
-                            <a href="{{ route('payments.receipt', $pmt) }}" class="btn btn-sm btn-light border py-0 px-2" title="Receipt"><i class="bi bi-receipt"></i></a>
-                            @if(auth()->user()->isAdmin())
-                                <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('payments.destroy', $pmt) }}" data-delete-message="Delete payment '{{ $pmt->receipt_number }}' and recalculate balance?"><i class="bi bi-trash3"></i></button>
-                            @endif
+                            <div class="action-group">
+                                <a href="{{ route('payments.receipt', $pmt) }}" class="btn-icon btn-icon-view" title="Receipt"><i class="bi bi-receipt-cutoff"></i></a>
+                                @if(auth()->user()->isAdmin())
+                                    <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('payments.destroy', $pmt) }}" data-delete-message="Delete payment '{{ $pmt->receipt_number }}' and recalculate balance?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

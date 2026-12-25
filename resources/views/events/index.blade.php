@@ -4,17 +4,17 @@
 @section('page_title', 'Catering Event Management')
 
 @section('content')
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">Catering Events</h5>
-        <div class="text-muted small">Track upcoming, confirmed, in-progress, and completed catering bookings.</div>
+        <h5>Catering Events</h5>
+        <div class="subtitle">Track upcoming, confirmed, in-progress, and completed catering bookings.</div>
     </div>
-    <div class="d-flex gap-2">
-        <div class="btn-group btn-group-sm" role="group">
-            <a href="{{ route('events.index', array_merge(request()->query(), ['view' => 'table'])) }}" class="btn {{ $viewMode === 'table' ? 'btn-primary' : 'btn-light border' }}"><i class="bi bi-table me-1"></i>Table</a>
-            <a href="{{ route('events.index', array_merge(request()->query(), ['view' => 'calendar'])) }}" class="btn {{ $viewMode === 'calendar' ? 'btn-primary' : 'btn-light border' }}"><i class="bi bi-calendar3 me-1"></i>Calendar</a>
+    <div class="d-flex flex-wrap gap-2">
+        <div class="btn-group btn-group-sm btn-group-pill" role="group">
+            <a href="{{ route('events.index', array_merge(request()->query(), ['view' => 'table'])) }}" class="btn {{ $viewMode === 'table' ? 'btn-primary' : 'btn-outline-secondary' }}"><i class="bi bi-table"></i>Table</a>
+            <a href="{{ route('events.index', array_merge(request()->query(), ['view' => 'calendar'])) }}" class="btn {{ $viewMode === 'calendar' ? 'btn-primary' : 'btn-outline-secondary' }}"><i class="bi bi-calendar3"></i>Calendar</a>
         </div>
-        <a href="{{ route('events.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Create Event</a>
+        <a href="{{ route('events.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-calendar-plus-fill"></i>Create Event</a>
     </div>
 </div>
 
@@ -85,7 +85,7 @@
                                         $dayEvents = $calendarEvents->get($dateKey, collect());
                                         $isToday = $dateKey === now()->format('Y-m-d');
                                     @endphp
-                                    <td style="height: 105px; vertical-align: top; padding: 6px; {{ $isToday ? 'background:#eff6ff;' : '' }}">
+                                    <td style="height: 105px; vertical-align: top; padding: 6px; {{ $isToday ? 'background:#f0fdfa;' : '' }}">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
                                             <span class="small fw-bold {{ $isToday ? 'text-primary' : 'text-muted' }}">{{ $day }}</span>
                                         </div>
@@ -140,10 +140,12 @@
                             <td><span class="badge {{ $event->status_badge_class }}">{{ $event->status_label }}</span></td>
                             <td class="text-center">{{ $event->invoices_count }}</td>
                             <td class="text-end text-nowrap">
-                                <a href="{{ route('invoices.create', ['event_id' => $event->id]) }}" class="btn btn-sm btn-outline-success py-0 px-2" title="Create Invoice"><i class="bi bi-receipt"></i></a>
-                                <a href="{{ route('events.show', $event) }}" class="btn btn-sm btn-light border py-0 px-2" title="View"><i class="bi bi-eye"></i></a>
-                                <a href="{{ route('events.edit', $event) }}" class="btn btn-sm btn-light border py-0 px-2" title="Edit"><i class="bi bi-pencil"></i></a>
-                                <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('events.destroy', $event) }}" data-delete-message="Delete event '{{ $event->event_type }}'?" title="Delete"><i class="bi bi-trash3"></i></button>
+                                <div class="action-group">
+                                    <a href="{{ route('invoices.create', ['event_id' => $event->id]) }}" class="btn-icon btn-icon-pay" title="Create Invoice"><i class="bi bi-receipt-cutoff"></i></a>
+                                    <a href="{{ route('events.show', $event) }}" class="btn-icon btn-icon-view" title="View"><i class="bi bi-eye-fill"></i></a>
+                                    <a href="{{ route('events.edit', $event) }}" class="btn-icon btn-icon-edit" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+                                    <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('events.destroy', $event) }}" data-delete-message="Delete event '{{ $event->event_type }}'?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                                </div>
                             </td>
                         </tr>
                     @empty

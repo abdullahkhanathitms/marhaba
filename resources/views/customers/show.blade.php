@@ -21,11 +21,11 @@
         </div>
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('customers.khata', $customer) }}" class="btn btn-sm btn-primary"><i class="bi bi-journal-bookmark me-1"></i>Khata / Ledger</a>
-        <a href="{{ route('events.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-calendar-plus me-1"></i>New Event</a>
-        <a href="{{ route('quotations.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-plus me-1"></i>New Quotation</a>
-        <a href="{{ route('invoices.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-success"><i class="bi bi-receipt me-1"></i>New Invoice</a>
-        <a href="{{ route('customers.edit', $customer) }}" class="btn btn-sm btn-light border"><i class="bi bi-pencil"></i></a>
+        <a href="{{ route('customers.khata', $customer) }}" class="btn btn-sm btn-primary"><i class="bi bi-journal-bookmark-fill"></i>Khata / Ledger</a>
+        <a href="{{ route('events.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-calendar-plus-fill"></i>New Event</a>
+        <a href="{{ route('quotations.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-soft-primary"><i class="bi bi-file-earmark-plus-fill"></i>New Quotation</a>
+        <a href="{{ route('invoices.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-success"><i class="bi bi-receipt-cutoff"></i>New Invoice</a>
+        <a href="{{ route('customers.edit', $customer) }}" class="btn-icon btn-icon-edit" style="width:36px;height:36px;" title="Edit Customer"><i class="bi bi-pencil-fill"></i></a>
     </div>
 </div>
 

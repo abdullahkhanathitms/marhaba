@@ -15,14 +15,14 @@
         @endif
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('quotations.print', $quotation) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer me-1"></i>Print</a>
-        <a href="{{ route('quotations.pdf', $quotation) }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-pdf me-1"></i>Download PDF</a>
+        <a href="{{ route('quotations.print', $quotation) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer-fill"></i>Print</a>
+        <a href="{{ route('quotations.pdf', $quotation) }}" class="btn btn-sm btn-soft-danger"><i class="bi bi-file-earmark-pdf-fill"></i>Download PDF</a>
         @if(auth()->user()->isAdmin() && $quotation->status !== 'converted')
-            <a href="{{ route('quotations.edit', $quotation) }}" class="btn btn-sm btn-light border"><i class="bi bi-pencil me-1"></i>Edit</a>
+            <a href="{{ route('quotations.edit', $quotation) }}" class="btn btn-sm btn-soft-warning"><i class="bi bi-pencil-fill"></i>Edit</a>
         @endif
         @if(!in_array($quotation->status, ['converted', 'cancelled'], true))
-            <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#convertModal">
-                <i class="bi bi-arrow-right-circle me-1"></i>Finalize &amp; Convert to Invoice
+            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#convertModal">
+                <i class="bi bi-arrow-right-circle-fill"></i>Finalize &amp; Convert to Invoice
             </button>
         @endif
     </div>

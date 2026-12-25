@@ -9,17 +9,17 @@
     $isAdmin = auth()->user()->isAdmin();
 @endphp
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">Menu Catalog</h5>
-        <div class="text-muted small">Default food items and prices used when preparing quotations and invoices.</div>
+        <h5>Menu Catalog</h5>
+        <div class="subtitle">Default food items and prices used when preparing quotations and invoices.</div>
     </div>
     @if($isAdmin)
-        <div class="d-flex gap-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#categoriesModal">
-                <i class="bi bi-tags me-1"></i>Manage Categories
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-soft-warning" data-bs-toggle="modal" data-bs-target="#categoriesModal">
+                <i class="bi bi-tags-fill"></i>Manage Categories
             </button>
-            <a href="{{ route('menu.create') }}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Food Item</a>
+            <a href="{{ route('menu.create') }}" class="btn btn-sm btn-primary"><i class="bi bi-plus-circle-fill"></i>Add Food Item</a>
         </div>
     @endif
 </div>
@@ -86,8 +86,10 @@
                         </td>
                         @if($isAdmin)
                             <td class="text-end text-nowrap">
-                                <a href="{{ route('menu.edit', $item) }}" class="btn btn-sm btn-light border py-0 px-2"><i class="bi bi-pencil"></i></a>
-                                <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('menu.destroy', $item) }}" data-delete-message="Delete menu item '{{ $item->name }}'?" title="Delete"><i class="bi bi-trash3"></i></button>
+                                <div class="action-group">
+                                    <a href="{{ route('menu.edit', $item) }}" class="btn-icon btn-icon-edit" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+                                    <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('menu.destroy', $item) }}" data-delete-message="Delete menu item '{{ $item->name }}'?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                                </div>
                             </td>
                         @endif
                     </tr>
@@ -142,7 +144,7 @@
                                     </td>
                                     <td class="text-center">{{ $category->items_count }}</td>
                                     <td class="text-end">
-                                        <button type="button" class="btn btn-sm btn-light border text-danger" data-delete-url="{{ route('menu-categories.destroy', $category) }}" data-delete-message="Delete category '{{ $category->name }}'?" title="Delete"><i class="bi bi-trash3"></i></button>
+                                        <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('menu-categories.destroy', $category) }}" data-delete-message="Delete category '{{ $category->name }}'?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
                                     </td>
                                 </tr>
                             @endforeach

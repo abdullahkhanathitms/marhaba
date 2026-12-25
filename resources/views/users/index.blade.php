@@ -4,12 +4,12 @@
 @section('page_title', 'User Management')
 
 @section('content')
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">System Users</h5>
-        <div class="text-muted small">Manage administrator and staff accounts with role-based permissions.</div>
+        <h5>System Users</h5>
+        <div class="subtitle">Manage administrator and staff accounts with role-based permissions.</div>
     </div>
-    <a href="{{ route('users.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-person-plus me-1"></i>Add User</a>
+    <a href="{{ route('users.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-person-plus-fill"></i>Add User</a>
 </div>
 
 <div class="card mb-3">
@@ -50,10 +50,12 @@
                         <td><span class="badge {{ $user->is_active ? 'badge-soft-success' : 'badge-soft-danger' }}">{{ $user->is_active ? 'Active' : 'Inactive' }}</span></td>
                         <td class="small text-muted">{{ $user->last_login_at ? $user->last_login_at->diffForHumans() : 'Never' }}</td>
                         <td class="text-end text-nowrap">
-                            <a href="{{ route('users.edit', $user) }}" class="btn btn-sm btn-light border py-0 px-2"><i class="bi bi-pencil"></i></a>
-                            @if($user->id !== auth()->id())
-                                <button type="button" class="btn btn-sm btn-light border text-danger py-0 px-2" data-delete-url="{{ route('users.destroy', $user) }}" data-delete-message="Delete user '{{ $user->name }}'?"><i class="bi bi-trash3"></i></button>
-                            @endif
+                            <div class="action-group">
+                                <a href="{{ route('users.edit', $user) }}" class="btn-icon btn-icon-edit" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+                                @if($user->id !== auth()->id())
+                                    <button type="button" class="btn-icon btn-icon-delete" data-delete-url="{{ route('users.destroy', $user) }}" data-delete-message="Delete user '{{ $user->name }}'?" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

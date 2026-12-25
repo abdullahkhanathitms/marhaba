@@ -6,23 +6,23 @@
 @section('content')
 @php $fmtMoney = fn ($v) => \App\Models\Setting::formatMoney($v); @endphp
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="page-header">
     <div>
-        <h5 class="fw-bold mb-0">Welcome back, {{ auth()->user()->name }}</h5>
-        <div class="text-muted small">Real-time overview of Marhaba Foods &amp; Catering operations.</div>
+        <h5>Welcome back, {{ auth()->user()->name }}</h5>
+        <div class="subtitle">Real-time overview of Marhaba Foods &amp; Catering operations.</div>
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('quotations.create') }}" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-file-earmark-plus me-1"></i>New Quotation
+        <a href="{{ route('quotations.create') }}" class="btn btn-sm btn-soft-primary">
+            <i class="bi bi-file-earmark-plus-fill"></i>New Quotation
         </a>
         <a href="{{ route('invoices.create') }}" class="btn btn-sm btn-primary">
-            <i class="bi bi-plus-lg me-1"></i>Create Invoice
+            <i class="bi bi-plus-circle-fill"></i>Create Invoice
         </a>
-        <a href="{{ route('payments.create') }}" class="btn btn-sm btn-success">
-            <i class="bi bi-cash-coin me-1"></i>Record Payment
+        <a href="{{ route('payments.create') }}" class="btn btn-sm btn-accent">
+            <i class="bi bi-cash-coin"></i>Record Payment
         </a>
-        <a href="{{ route('customers.create') }}" class="btn btn-sm btn-light border">
-            <i class="bi bi-person-plus me-1"></i>Add Customer
+        <a href="{{ route('customers.create') }}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-person-plus-fill"></i>Add Customer
         </a>
     </div>
 </div>
@@ -36,7 +36,7 @@
                 <div class="stat-value text-success">{{ $fmtMoney($totalRevenue) }}</div>
                 <div class="stat-sub">Billed: {{ $fmtMoney($totalBilled) }}</div>
             </div>
-            <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-cash-stack"></i></div>
+            <div class="stat-icon stat-icon-emerald"><i class="bi bi-cash-stack"></i></div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
@@ -46,7 +46,7 @@
                 <div class="stat-value text-danger">{{ $fmtMoney($outstandingAmount) }}</div>
                 <div class="stat-sub">{{ $pendingInvoicesCount }} pending {{ Str::plural('invoice', $pendingInvoicesCount) }}</div>
             </div>
-            <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-hourglass-split"></i></div>
+            <div class="stat-icon stat-icon-rose"><i class="bi bi-hourglass-split"></i></div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
@@ -56,7 +56,7 @@
                 <div class="stat-value">{{ $fmtMoney($advancePayments) }}</div>
                 <div class="stat-sub">Recorded advances</div>
             </div>
-            <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-wallet2"></i></div>
+            <div class="stat-icon stat-icon-amber"><i class="bi bi-wallet2"></i></div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
@@ -66,7 +66,7 @@
                 <div class="stat-value">{{ number_format($totalInvoices) }}</div>
                 <div class="stat-sub">{{ $totalQuotations }} open {{ Str::plural('quotation', $totalQuotations) }}</div>
             </div>
-            <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-receipt"></i></div>
+            <div class="stat-icon stat-icon-teal"><i class="bi bi-receipt-cutoff"></i></div>
         </div>
     </div>
 </div>
@@ -79,7 +79,7 @@
                 <div class="stat-label">Total Customers</div>
                 <div class="stat-value">{{ number_format($totalCustomers) }}</div>
             </div>
-            <div class="stat-icon bg-light text-secondary border"><i class="bi bi-people"></i></div>
+            <div class="stat-icon stat-icon-slate"><i class="bi bi-people-fill"></i></div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
@@ -88,7 +88,7 @@
                 <div class="stat-label">Total Events</div>
                 <div class="stat-value">{{ number_format($totalEvents) }}</div>
             </div>
-            <div class="stat-icon bg-light text-secondary border"><i class="bi bi-calendar3"></i></div>
+            <div class="stat-icon stat-icon-sky"><i class="bi bi-calendar3"></i></div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
@@ -97,7 +97,7 @@
                 <div class="stat-label">Upcoming Events</div>
                 <div class="stat-value text-primary">{{ number_format($upcomingEventsCount) }}</div>
             </div>
-            <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-calendar-event"></i></div>
+            <div class="stat-icon stat-icon-teal"><i class="bi bi-calendar-event-fill"></i></div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
@@ -106,7 +106,7 @@
                 <div class="stat-label">Completed Events</div>
                 <div class="stat-value text-success">{{ number_format($completedEventsCount) }}</div>
             </div>
-            <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-check2-circle"></i></div>
+            <div class="stat-icon stat-icon-emerald"><i class="bi bi-patch-check-fill"></i></div>
         </div>
     </div>
 </div>
@@ -116,11 +116,11 @@
     <div class="col-lg-8">
         <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span>Revenue Overview (Last 6 Months)</span>
-                <span class="badge badge-soft-secondary">Billed vs Collected</span>
+                <span><i class="bi bi-graph-up-arrow text-primary me-2"></i>Revenue Overview (Last 6 Months)</span>
+                <span class="badge badge-soft-primary">Billed vs Collected</span>
             </div>
             <div class="card-body">
-                <div style="height: 260px;">
+                <div style="height: 265px;">
                     <canvas id="revenueOverviewChart"></canvas>
                 </div>
             </div>
@@ -128,7 +128,7 @@
     </div>
     <div class="col-lg-4">
         <div class="card h-100">
-            <div class="card-header">Payment Status Overview</div>
+            <div class="card-header"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Payment Status Overview</div>
             <div class="card-body d-flex flex-column justify-content-center">
                 @if($totalInvoices > 0)
                     <div style="height: 200px;" class="mb-3">
@@ -140,17 +140,17 @@
                         <div class="small">No invoices created yet.</div>
                     </div>
                 @endif
-                <div class="d-flex justify-content-around small border-top pt-2">
+                <div class="d-flex justify-content-around small border-top pt-3">
                     <div class="text-center">
-                        <div class="fw-bold text-success">{{ $paymentStatusCounts['paid'] }}</div>
+                        <div class="fw-bold text-success fs-6">{{ $paymentStatusCounts['paid'] }}</div>
                         <div class="text-muted">Paid</div>
                     </div>
                     <div class="text-center">
-                        <div class="fw-bold text-warning">{{ $paymentStatusCounts['partially_paid'] }}</div>
+                        <div class="fw-bold text-warning fs-6">{{ $paymentStatusCounts['partially_paid'] }}</div>
                         <div class="text-muted">Partial</div>
                     </div>
                     <div class="text-center">
-                        <div class="fw-bold text-danger">{{ $paymentStatusCounts['unpaid'] }}</div>
+                        <div class="fw-bold text-danger fs-6">{{ $paymentStatusCounts['unpaid'] }}</div>
                         <div class="text-muted">Unpaid</div>
                     </div>
                 </div>
@@ -164,8 +164,8 @@
     <div class="col-xl-7">
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span>Recent Invoices</span>
-                <a href="{{ route('invoices.index') }}" class="small text-decoration-none">View all</a>
+                <span><i class="bi bi-receipt-cutoff text-primary me-2"></i>Recent Invoices</span>
+                <a href="{{ route('invoices.index') }}" class="btn btn-sm btn-soft-primary btn-pill-sm">View all <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -199,8 +199,8 @@
 
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span>Recent Customer Registrations</span>
-                <a href="{{ route('customers.index') }}" class="small text-decoration-none">View all</a>
+                <span><i class="bi bi-people-fill text-primary me-2"></i>Recent Customer Registrations</span>
+                <a href="{{ route('customers.index') }}" class="btn btn-sm btn-soft-primary btn-pill-sm">View all <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -238,17 +238,17 @@
     <div class="col-xl-5">
         <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span>Upcoming Catering Events</span>
-                <a href="{{ route('events.index') }}" class="small text-decoration-none">View all</a>
+                <span><i class="bi bi-calendar-event-fill text-primary me-2"></i>Upcoming Catering Events</span>
+                <a href="{{ route('events.index') }}" class="btn btn-sm btn-soft-primary btn-pill-sm">View all <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="list-group list-group-flush">
                 @forelse($upcomingEvents as $event)
-                    <a href="{{ route('events.show', $event) }}" class="list-group-item list-group-item-action px-3 py-3">
+                    <a href="{{ route('events.show', $event) }}" class="list-group-item list-group-item-action px-3 py-3 border-light">
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <div>
                                 <div class="fw-semibold">{{ $event->event_type }}</div>
                                 <div class="small text-muted">{{ $event->customer?->name }} &middot; {{ number_format($event->guests) }} guests</div>
-                                <div class="small text-muted mt-1"><i class="bi bi-calendar3 me-1"></i>{{ $event->event_date?->format('D, d M Y') }} {{ $event->event_time ? '· '.$event->event_time : '' }}</div>
+                                <div class="small text-muted mt-1"><i class="bi bi-calendar3 text-primary me-1"></i>{{ $event->event_date?->format('D, d M Y') }} {{ $event->event_time ? '· '.$event->event_time : '' }}</div>
                             </div>
                             <span class="badge {{ $event->status_badge_class }}">{{ $event->status_label }}</span>
                         </div>
@@ -256,8 +256,10 @@
                 @empty
                     <div class="empty-state py-5">
                         <i class="bi bi-calendar-event"></i>
-                        <div class="small mb-2">No upcoming catering events scheduled.</div>
-                        <a href="{{ route('events.create') }}" class="btn btn-sm btn-outline-primary">Schedule Event</a>
+                        <div class="small mb-3">No upcoming catering events scheduled.</div>
+                        <a href="{{ route('events.create') }}" class="btn btn-sm btn-soft-primary">
+                            <i class="bi bi-calendar-plus"></i>Schedule Event
+                        </a>
                     </div>
                 @endforelse
             </div>
@@ -281,18 +283,18 @@
                     {
                         label: 'Billed',
                         data: revData.billed,
-                        backgroundColor: 'rgba(37, 99, 235, 0.25)',
-                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(217, 119, 6, 0.25)',
+                        borderColor: '#d97706',
                         borderWidth: 1.5,
-                        borderRadius: 6
+                        borderRadius: 8
                     },
                     {
                         label: 'Collected',
                         data: revData.collected,
-                        backgroundColor: 'rgba(5, 150, 105, 0.75)',
-                        borderColor: '#059669',
+                        backgroundColor: 'rgba(15, 118, 110, 0.85)',
+                        borderColor: '#0f766e',
                         borderWidth: 1,
-                        borderRadius: 6
+                        borderRadius: 8
                     }
                 ]
             },
@@ -321,7 +323,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '68%',
+                cutout: '70%',
                 plugins: { legend: { display: false } }
             }
         });
