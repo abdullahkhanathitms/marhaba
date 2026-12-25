@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class InvoiceItem extends Model
+{
+    protected $fillable = [
+        'invoice_id',
+        'row_number',
+        'menu_item_id',
+        'description',
+        'unit_price',
+        'quantity',
+        'weight',
+        'addition_amount',
+        'line_amount',
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'row_number' => 'integer',
+            'unit_price' => 'decimal:2',
+            'quantity' => 'decimal:2',
+            'addition_amount' => 'decimal:2',
+            'line_amount' => 'decimal:2',
+        ];
+    }
+
+    public function invoice(): BelongsTo
+    {
+        return $this->belongsTo(Invoice::class);
+    }
+
+    public function menuItem(): BelongsTo
+    {
+        return $this->belongsTo(MenuItem::class);
+    }
+}
